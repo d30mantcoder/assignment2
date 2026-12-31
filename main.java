@@ -9,9 +9,10 @@ public class main {
       int num = (int) (Math.random()*100);
       stack.insert(new Student(""+num, num));
     }
-    stack.showAll();
+     System.out.print("before "); stack.showAll();
+     System.out.println();
     stack.extractMin();
-      stack.showAll();
+    System.out.print("After "); stack.showAll();
   }
 }
 

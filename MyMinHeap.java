@@ -1,10 +1,12 @@
 public class MyMinHeap {
     private MyArrayList stack = new MyArrayList();
 
-    private void swap(int i, int j) {
+    private boolean swap(int i, int j) {
+        if(j>=stack.size() || i>=stack.size() || i==-1 || j==-1) return false;
         Student temp = stack.get(i);
         stack.set(stack.get(j),i);
         stack.set(temp,j);
+        return true;
     }
     private Student getParent(int i){
         return stack.get((int) (i-1)/2);
@@ -36,37 +38,27 @@ public class MyMinHeap {
         return stack.getFirst();
     }
 
-    private Student getLeft(int index) {
-        if (index*2+1>=stack.size()) {
-            return null;
-        }
-        return stack.get(index*2+1);
-    }
-    private Student getRight(int index){
-        if (index*2+2>=stack.size()) {
-            return null;
-        }
-        return stack.get(index*2+2);
-    }
+
     private void fixPosition(int index){
-        // stack.set(Math.min(getRight(index).getAge(),getLeft(index).getAge()), index);
-        Student right = getRight(index);
-        Student left = getLeft(index);
-        if(right==null && left == null){
-            
-        }
-        else if(right==null || left.getAge()<right.getAge()){
-            swap(index, index*2+1);
-            fixPosition(index*2+1);
-        }
-        else if(left==null || left.getAge()>right.getAge()) {
-            swap(index, index*2+2);
-            fixPosition(index*2+2);
+        System.out.println("Recursed, index = " + index);
+        Student left = stack.get(2*index+1);
+        Student right = stack.get(2*index+2);
+        if(right!=null && left!=null){
+            int leftval = left.getAge();
+            int rightval = right.getAge();
+            if (leftval > rightval){
+                swap(index, 2*index+2);
+                fixPosition(2*index+2);
+            }else{
+                swap(index, 2*index+1);
+                fixPosition(2*index+1);
+            }
         }
     }
     public Student extractMin(){
         Student ans = peek();
-        stack.set(null,0);
+        swap(0, stack.size()-1);
+        stack.removeLast();
         fixPosition(0);
 
         return ans;
